@@ -451,17 +451,22 @@
       background: rgba(2, 6, 23, 0.75);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
-      z-index: 55;
+      z-index: 999;
       transition: opacity 0.25s ease;
     }
     .drawer-backdrop.active { display: block; }
 
-    /* Mobile Bottom Tab Navigation Bar */
+    /* Mobile Quick Lab Selector Chips Bar */
+    .mobile-lab-chips-bar {
+      display: none;
+    }
+
+    /* Mobile Bottom Quick-Jump Bar */
     .mobile-tab-bar {
       display: none;
       background: rgba(11, 17, 32, 0.98);
       border-top: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 6px 12px;
       justify-content: space-around;
       align-items: center;
       z-index: 100;
@@ -488,111 +493,155 @@
     }
     .mob-btn:active { transform: scale(0.95); }
 
-    /* COMPREHENSIVE PHONE & TABLET RESPONSIVE STYLES (≤768px) */
+    /* ==============================================================
+       NATURAL SCROLLABLE MOBILE FLOW FOR SMARTPHONES (≤768px)
+       ============================================================== */
     @media (max-width: 768px) {
-      body {
-        overflow-x: hidden;
+      html, body {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-y !important;
       }
 
-      /* Responsive Header */
+      body {
+        position: relative !important;
+        display: block !important;
+      }
+
+      /* Sticky Header */
       header {
-        flex-wrap: wrap;
-        padding: 6px 10px;
-        gap: 6px;
+        flex-wrap: wrap !important;
+        padding: 6px 10px !important;
+        gap: 6px !important;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 50 !important;
+        backdrop-filter: blur(10px) !important;
       }
       .brand {
-        order: 1;
-        gap: 6px;
+        order: 1 !important;
+        gap: 6px !important;
       }
-      .brand-icon { font-size: 20px; }
+      .brand-icon { font-size: 20px !important; }
       .brand-title {
-        font-size: 13.5px;
-        font-weight: 800;
+        font-size: 13.5px !important;
+        font-weight: 800 !important;
       }
       header > div:last-child {
-        order: 2;
+        order: 2 !important;
       }
       header > div:last-child .mode-pill {
-        padding: 4px 9px;
-        font-size: 10px;
+        padding: 4px 9px !important;
+        font-size: 10px !important;
       }
       .mode-bar {
-        order: 3;
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding: 3px 2px;
-        gap: 4px;
-        display: flex;
-        flex-wrap: nowrap;
-        background: #090d16;
-        border-radius: 12px;
+        order: 3 !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        padding: 3px 2px !important;
+        gap: 4px !important;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        background: #090d16 !important;
+        border-radius: 12px !important;
       }
-      .mode-bar::-webkit-scrollbar { display: none; }
+      .mode-bar::-webkit-scrollbar { display: none !important; }
       .mode-pill {
-        padding: 5px 10px;
-        font-size: 10px;
-        white-space: nowrap;
-        flex-shrink: 0;
-        border-radius: 10px;
+        padding: 5px 10px !important;
+        font-size: 10px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        border-radius: 10px !important;
       }
 
-      /* Sliding Drawers */
-      .left-panel {
-        position: absolute; left: 0; top: 0; bottom: 0;
-        width: 84vw; max-width: 310px; z-index: 60;
-        transform: translateX(-100%);
-        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 10px 0 35px rgba(0,0,0,0.8);
+      /* Studio: Natural Vertical Flow */
+      .studio {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
       }
-      .left-panel.open { transform: translateX(0); }
 
-      .right-panel {
-        position: absolute; right: 0; top: 0; bottom: 0;
-        width: 88vw; max-width: 350px; z-index: 60;
-        transform: translateX(100%);
-        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: -10px 0 35px rgba(0,0,0,0.8);
-      }
-      .right-panel.open { transform: translateX(0); }
-
-      /* Workbench Canvas & Chassis */
+      /* 1. Workbench Section at Top */
       .workbench {
-        overflow-y: auto;
-        overflow-x: hidden;
-        -webkit-overflow-scrolling: touch;
+        order: 1 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        flex: none !important;
       }
+
       .bench-topbar {
-        padding: 6px 10px;
-        flex-wrap: wrap;
-        gap: 4px;
+        padding: 6px 10px !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
       }
       .bench-topbar > div:first-child {
-        max-width: 72%;
+        max-width: 72% !important;
       }
       #benchTitle {
         font-size: 11.5px !important;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
       }
       #apparatusSub {
         font-size: 8px !important;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
       }
       .bench-badge {
-        padding: 2px 7px;
-        font-size: 8.5px;
+        padding: 2px 7px !important;
+        font-size: 8.5px !important;
       }
 
+      /* Horizontal Swipeable Lab Chips Bar */
+      .mobile-lab-chips-bar {
+        display: flex !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+        padding: 6px 10px !important;
+        gap: 6px !important;
+        background: rgba(11, 17, 32, 0.95) !important;
+        border-bottom: 1px solid var(--border) !important;
+        white-space: nowrap !important;
+      }
+      .mobile-lab-chips-bar::-webkit-scrollbar { display: none !important; }
+      .mob-lab-chip {
+        background: #1e293b !important;
+        border: 1px solid #334155 !important;
+        color: #94a3b8 !important;
+        padding: 5px 11px !important;
+        border-radius: 14px !important;
+        font-size: 10.5px !important;
+        font-weight: 700 !important;
+        cursor: pointer !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        transition: all 0.2s ease !important;
+      }
+      .mob-lab-chip.active {
+        background: linear-gradient(135deg, #0284c7, #2563eb) !important;
+        color: white !important;
+        border-color: #38bdf8 !important;
+        box-shadow: 0 0 10px rgba(56, 189, 248, 0.4) !important;
+      }
+
+      /* Apparatus Chassis Centered & Proportionally Fitted */
       .apparatus-chassis {
-        width: 380px;
-        max-width: 95vw;
-        height: 330px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        width: 380px !important;
+        max-width: 95vw !important;
+        height: 330px !important;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
       }
 
       /* Chaos Lab Bench on Mobile */
@@ -616,67 +665,113 @@
         height: 125px !important;
       }
 
-      /* Action Bar Touch Optimization */
+      /* Action Bar Directly below Apparatus */
       .action-bar {
-        padding: 6px 8px;
-        gap: 6px;
-        flex-wrap: wrap;
-        justify-content: center;
+        padding: 8px 10px !important;
+        gap: 6px !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        background: #090d16 !important;
       }
       .btn-step-act {
-        padding: 7px 11px;
-        font-size: 10.5px;
-        border-radius: 8px;
-        flex: 1 1 calc(50% - 8px);
-        min-width: 130px;
-        text-align: center;
-        white-space: normal;
-        line-height: 1.2;
+        padding: 8px 12px !important;
+        font-size: 11px !important;
+        border-radius: 8px !important;
+        flex: 1 1 calc(50% - 8px) !important;
+        min-width: 130px !important;
+        text-align: center !important;
+        white-space: normal !important;
+        line-height: 1.2 !important;
       }
-      .btn-step-act:active { transform: scale(0.96); }
+      .btn-step-act:active { transform: scale(0.96) !important; }
       .btn-chaos-compact {
         padding: 4px 7px !important;
         font-size: 9px !important;
       }
 
-      /* Right Panel Charts & Tables */
+      /* 2. Right Panel (Analytical Curve & Calculations) placed naturally below Workbench */
+      .right-panel {
+        order: 2 !important;
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        border-left: none !important;
+        border-top: 2px solid var(--border) !important;
+        box-shadow: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        padding-bottom: 70px !important;
+      }
+
       #labGraphCanvas {
         max-width: 100% !important;
         height: auto !important;
       }
       .table-box {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
       }
-      .calc-card { padding: 8px 10px; }
+      .calc-card { padding: 8px 10px !important; }
       .report-sheet {
         padding: 16px 12px !important;
         max-width: 95vw !important;
       }
 
-      .mobile-tab-bar { display: flex; }
+      /* Left Panel Sliding Drawer */
+      .left-panel {
+        position: fixed !important;
+        left: 0 !important; top: 0 !important; bottom: 0 !important;
+        width: 85vw !important; max-width: 320px !important;
+        z-index: 1000 !important;
+        transform: translateX(-100%) !important;
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        box-shadow: 10px 0 35px rgba(0,0,0,0.8) !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      .left-panel.open {
+        transform: translateX(0) !important;
+      }
+
+      /* Mobile Bottom Floating Navigation Bar */
+      .mobile-tab-bar {
+        display: flex !important;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 100 !important;
+        background: rgba(11, 17, 32, 0.96) !important;
+        border-top: 1px solid var(--border) !important;
+        padding: 6px 14px !important;
+        backdrop-filter: blur(10px) !important;
+        justify-content: space-around !important;
+      }
     }
 
-    /* SPECIFIC PHONE BREAKPOINTS FOR SEAMLESS 1:1 SCALING */
+    /* Specific Phone Screen Proportional Scaling */
     @media (max-width: 414px) {
       .apparatus-chassis:not(.chaos-mode-bench) {
-        transform: scale(0.92);
-        transform-origin: center center;
-        margin: -10px auto;
+        transform: scale(0.92) !important;
+        transform-origin: center center !important;
+        margin: -10px auto !important;
       }
     }
     @media (max-width: 375px) {
       .apparatus-chassis:not(.chaos-mode-bench) {
-        transform: scale(0.85);
-        transform-origin: center center;
-        margin: -16px auto;
+        transform: scale(0.85) !important;
+        transform-origin: center center !important;
+        margin: -16px auto !important;
       }
     }
     @media (max-width: 340px) {
       .apparatus-chassis:not(.chaos-mode-bench) {
-        transform: scale(0.78);
-        transform-origin: center center;
-        margin: -24px auto;
+        transform: scale(0.78) !important;
+        transform-origin: center center !important;
+        margin: -24px auto !important;
       }
     }
   
@@ -1040,6 +1135,9 @@
 
     <!-- 2. CENTER WORKBENCH / APPARATUS STAGE -->
     <div class="workbench">
+      <div class="bench-topbar" id="workbenchTop"></div>
+      <!-- Mobile Horizontal Quick Lab Selector Chips Bar -->
+      <div id="mobileLabChipsBar" class="mobile-lab-chips-bar"></div>
       <div class="bench-topbar">
         <span class="bench-title" id="benchTitle">Exp 1: Ostwald's Viscometer Stand</span>
         <span style="font-size: 11px; color: var(--muted);" id="apparatusSub">Iron Stand + Capillary Viscometer + Suction Bulb</span>
@@ -2205,16 +2303,16 @@
   <!-- Mobile Bottom Tab Navigation -->
   <div class="mobile-tab-bar">
     <button class="mob-btn" id="mobTabMenu" onclick="toggleDrawer('left')">
-      <span style="font-size: 16px;">📘</span>
-      <span>Labs & Reagents</span>
+      <span style="font-size: 16px;">📂</span>
+      <span>All Labs</span>
     </button>
-    <button class="mob-btn active" id="mobTabApparatus" onclick="closeAllDrawers()">
-      <span style="font-size: 16px;">🔬</span>
-      <span>Apparatus Stage</span>
+    <button class="mob-btn active" id="mobTabApparatus" onclick="scrollToElement('workbenchTop')">
+      <span style="font-size: 16px;">⚗️</span>
+      <span>Apparatus</span>
     </button>
-    <button class="mob-btn" id="mobTabData" onclick="toggleDrawer('right')">
-      <span style="font-size: 16px;">📈</span>
-      <span>Data & Calculations</span>
+    <button class="mob-btn" id="mobTabData" onclick="scrollToElement('rightPanel')">
+      <span style="font-size: 16px;">📊</span>
+      <span>Calculations</span>
     </button>
   </div>
 
@@ -2378,6 +2476,7 @@
         loadChaosMode();
       }
       closeAllDrawers();
+      renderMobileLabChips();
     }
 
     // ==============================================================
@@ -2396,6 +2495,7 @@
 
       document.getElementById('obsBodyRows').innerHTML = '';
 
+      renderMobileLabChips();
       if (key === 'phet_ph') runPhetPhSetup();
       else if (key === 'phet_concentration') runPhetConcentrationSetup();
       else if (key === 'phet_gas') runPhetGasSetup();
@@ -4856,6 +4956,64 @@
       const b = document.getElementById('mobTabApparatus');
       if (b) b.classList.add('active');
     }
+    // Mobile Navigation & Quick Lab Selector Chips
+    const mobileLabRegistry = {
+      college: [
+        { key: 'viscometer', label: '💧 Viscometer' },
+        { key: 'nylon', label: '🧵 Nylon 6,10' },
+        { key: 'colorimeter', label: '🔴 Colorimeter' },
+        { key: 'corrosion', label: '⚙️ Corrosion' },
+        { key: 'coal', label: '🪨 Coal Proximate' },
+        { key: 'ph_titration', label: '🧪 pH Titration' },
+        { key: 'tlc', label: '📜 TLC Plate' },
+        { key: 'ester_kinetics', label: '⏱️ Ester Kinetics' },
+        { key: 'copper_ece', label: '⚡ Cu Voltameter' }
+      ],
+      cbse: [
+        { key: 'water_hardness', label: '💧 EDTA Hardness' },
+        { key: 'kmno4_titration', label: '💜 KMnO₄ Redox' },
+        { key: 'clock_kinetics', label: '⏱️ Rate Clock' },
+        { key: 'cold_drink_project', label: '🥤 Cold Drinks' },
+        { key: 'soap_project', label: '🫧 Soap Foaming' }
+      ],
+      phet: [
+        { key: 'phet_ph', label: '🧪 pH & Conduction' },
+        { key: 'phet_concentration', label: '🧂 Beer\'s Law Tank' },
+        { key: 'phet_gas', label: '💨 Gas Laws (PV=nRT)' },
+        { key: 'phet_rutherford', label: '🎯 Alpha Scattering' },
+        { key: 'phet_equations', label: '⚖️ Equation Scales' }
+      ],
+      chaos: [
+        { key: 'chaos_mode', label: '💥 Universal Sandbox' },
+        { key: 'open_reagents', label: '🧪 Reagents Drawer', isDrawer: true }
+      ]
+    };
+
+    function renderMobileLabChips() {
+      const container = document.getElementById('mobileLabChipsBar');
+      if (!container) return;
+      const list = mobileLabRegistry[activeMode] || [];
+      container.innerHTML = list.map(item => {
+        const isActive = (item.key === activeLabKey || (activeMode === 'chaos' && item.key === 'chaos_mode'));
+        const clickHandler = item.isDrawer ? "toggleDrawer('left')" : "loadLab('" + item.key + "')";
+        return '<button class="mob-lab-chip ' + (isActive ? 'active' : '') + '" onclick="' + clickHandler + '">' + item.label + '</button>';
+      }).join('');
+    }
+
+    function scrollToElement(id) {
+      closeAllDrawers();
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      document.querySelectorAll('.mob-btn').forEach(b => b.classList.remove('active'));
+      if (id === 'workbenchTop') {
+        const b = document.getElementById('mobTabApparatus'); if (b) b.classList.add('active');
+      } else if (id === 'rightPanel') {
+        const b = document.getElementById('mobTabData'); if (b) b.classList.add('active');
+      }
+    }
+
 
     // Smooth Direct Slide (No scrollbar visible, direct drag + wheel + touch)
     function enableDirectSlider(el) {
