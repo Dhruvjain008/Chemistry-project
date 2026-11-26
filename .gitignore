@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment & Logs
+*.log
+.env
+.DS_Store
+Thumbs.db
+
+# Temporary test / inspection scripts
+inspect_*.js
+test_*.js

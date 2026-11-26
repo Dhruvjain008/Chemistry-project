@@ -1,0 +1,23 @@
+{
+  "name": "chemvirtual-360-studio",
+  "version": "1.0.0",
+  "description": "Virtual Chemistry Laboratory Studio: Full B.Tech College Practical Syllabus (MIT-WPU CHM10011), CBSE Class 11/12 Projects, 5 PhET Chemistry Simulations & Freestyle Chaos Masti Sandbox.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "chemistry",
+    "virtual-lab",
+    "simulation",
+    "phet",
+    "titration",
+    "cbse",
+    "btech-chemistry",
+    "kinetics",
+    "stem"
+  ],
+  "author": "Dhruv Jain",
+  "license": "MIT"
+}
